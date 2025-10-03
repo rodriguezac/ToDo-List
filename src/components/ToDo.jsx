@@ -94,12 +94,16 @@ const ToDo = () => {
 
                 <input
                     ref={inputRef}
+                    aria-label="nueva tarea"
+                    data-testid="todo-input"
                     className="bg-transparent border-o outline-none flex-1 h-14 pl-6 pr-2 placeholder:text-slate-600 text-sm"
                     type="text"
                     placeholder="Añade una tarea :)"
                     onKeyDown={(e) => e.key === 'Enter' && add()} // Detecta la tecla Enter y crea una nueva tarea sin presionar el botón
                 />
                 <button
+                    aria-label="agregar tarea"
+                    data-testid="add-btn"
                     className=" border-none rounded-full bg-gradient-to-r from-green-800 to-green-600 w-28 h-14 text-white text-xl font-medium cursor-pointer transition-all hover:from-pink-500 hover:to-orange-500 "
                     onClick={add}
                 >
@@ -108,7 +112,7 @@ const ToDo = () => {
             </section>
 
             {/*------- ToDo list (scrollable) -------*/}
-            <section className="flex-1 overflow-y-auto px-4">
+            <section className="flex-1 overflow-y-auto px-4" data-testid="todo-list">
                 {toDoList.map((item) => (
                     <ToDo_Items
                         key={item.id}
